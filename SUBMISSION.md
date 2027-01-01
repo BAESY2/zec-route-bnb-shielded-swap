@@ -18,7 +18,7 @@
 
 **The hackathon work is the private route from BNB to shielded ZEC, and the BNB Chain contract that settles it.** It was built by an individual developer.
 
-The public repository has a single squashed commit: for publication, the full development history (which also held deployment-only values) was squashed into one commit. The split below is therefore by folder, not by commit.
+For publication, the full development history (which also held deployment-only values) was squashed into one commit, plus a docs fix. The split below is therefore by folder, not by commit.
 
 | | Folders | Contents |
 |---|---|---|
