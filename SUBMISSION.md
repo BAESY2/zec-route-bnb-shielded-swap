@@ -18,23 +18,25 @@
 
 **The hackathon work is the private route from BNB to shielded ZEC, and the BNB Chain contract that settles it.** It was built by an individual developer.
 
-| | Commits | Contents |
-|---|---|---|
-| Pre-existing | `44a50cd`, tag `pre-hackathon-baseline` | `live/`, `shared/`, `zecroute/`, `deploy/`, `patches/`, `build.mjs`, root `wrangler.toml`. The live source was imported unchanged as one commit |
-| New | `pre-hackathon-baseline..main` | Everything below |
+The public repository has a single squashed commit: for publication, the full development history (which also held deployment-only values) was squashed into one commit. The split below is therefore by folder, not by commit.
 
-| New work | Where | Commit |
+| | Folders | Contents |
 |---|---|---|
-| Pinned dependencies | `package-lock.json` | `db30d78` |
-| `ShieldedSwapVault` contract, 14 tests, deploy script | `contracts/` | `368c3cd` |
-| Zcash lock script, transaction signing, and the prover that claims into the shielded pool from a browser | `zcash-prover/`, `hackathon/lib/zcash.js` | `b7311fa` |
-| Counterparty service, demo Worker, swap page, wallet connection, receipts and their checker | `hackathon/` | `d1cc4f4` |
-| Failure and refund tests, public testnet proof script | `hackathon/test/`, `hackathon/scripts/proof.mjs` | `87b81ee` |
-| Worker start-up cost | `hackathon/worker.js` | `aac14df` |
-| Public testnet runs and submission documents | `hackathon/proof/`, `hackathon/scripts/proof.mjs`, `*.md` | `aac14df..00629fa` |
-| Smaller demo amounts, a browser run on the public testnets, CPU measurement | `hackathon/` | `00629fa..main` |
+| Pre-existing (not submitted) | `live/`, `shared/`, `zecroute/`, `deploy/`, `patches/`, `build.mjs`, root `wrangler.toml` | The zecroute.com source, imported unchanged except that two analytics/IndexNow values now come from environment variables |
+| New (hackathon work) | `contracts/`, `zcash-prover/`, `hackathon/` (incl. `/private` page and receipt verification), `package-lock.json`, submission `*.md` | Everything in the table below |
 
-Check it yourself: `git diff --stat pre-hackathon-baseline..main`. No file of the live site changed except `README.md`, `package.json` and `.gitignore`. Libraries we use but did not write include the Zcash Rust crates, `@noble/curves`, `@noble/hashes`, `@noir-wallet/sdk` and forge-std.
+| New work | Where |
+|---|---|
+| Pinned dependencies | `package-lock.json` |
+| `ShieldedSwapVault` contract, 14 tests, deploy script | `contracts/` |
+| Zcash lock script, transaction signing, and the prover that claims into the shielded pool from a browser | `zcash-prover/`, `hackathon/lib/zcash.js` |
+| Counterparty service, demo Worker, swap page, wallet connection, receipts and their checker | `hackathon/` |
+| Failure and refund tests, public testnet proof script | `hackathon/test/`, `hackathon/scripts/proof.mjs` |
+| Worker start-up cost | `hackathon/worker.js` |
+| Public testnet runs and submission documents | `hackathon/proof/`, `hackathon/scripts/proof.mjs`, `*.md` |
+| Smaller demo amounts, a browser run on the public testnets, CPU measurement | `hackathon/` |
+
+Check it yourself: the pre-existing folders above contain only the zecroute.com site; all hackathon code lives in `contracts/`, `zcash-prover/` and `hackathon/`. Libraries we use but did not write include the Zcash Rust crates, `@noble/curves`, `@noble/hashes`, `@noir-wallet/sdk` and forge-std.
 
 ## The problem
 

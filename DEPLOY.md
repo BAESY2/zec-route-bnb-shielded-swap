@@ -201,7 +201,7 @@ The track asks for a GitHub repository, and judges must be able to read it.
 
 ```bash
 git remote add github git@github.com:<you>/<repo>.git
-git push github main pre-hackathon-baseline
+git push github main
 ```
 
 Merge the pull request with a merge commit, not a squash. A squash would hide the commit ranges.
