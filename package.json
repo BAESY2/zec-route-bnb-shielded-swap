@@ -1,0 +1,27 @@
+{
+  "name": "zecroute-src",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:current": "node build.mjs && python3 patches/apply.py",
+    "demo": "node hackathon/scripts/demo.mjs",
+    "proof": "node hackathon/scripts/proof.mjs",
+    "test": "npm run test:contracts && npm run test:js",
+    "test:contracts": "cd contracts && forge test",
+    "test:js": "node --test --test-concurrency=1 hackathon/test/*.test.mjs",
+    "test:e2e": "node hackathon/test/e2e.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.0",
+    "@noble/hashes": "2.5.0",
+    "@noir-wallet/sdk": "2.2.1",
+    "@scure/bip39": "2.5.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "wrangler": "4.177.0"
+  }
+}

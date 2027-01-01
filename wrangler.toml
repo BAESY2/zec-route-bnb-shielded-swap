@@ -1,0 +1,38 @@
+# Current production configuration, checked against Cloudflare on 2027-01-01.
+# Use a separate test Worker and separate storage during hackathon development.
+name = "zecroute"
+main = "dist/zecroute-current.js"
+no_bundle = true
+compatibility_date = "2026-11-01"
+workers_dev = true
+routes = [
+  { pattern = "zecroute.com", custom_domain = true },
+  { pattern = "www.zecroute.com", custom_domain = true }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zec-growth"
+database_id = "f07ecbe6-1de4-4b72-829c-c50c89fd4b68"
+
+[[kv_namespaces]]
+binding = "SHIELD"
+id = "abcb00f1f6c040e4bd4c878d54222454"
+
+[[services]]
+binding = "COMPUTE"
+service = "zecroute-compute"
+environment = "production"
+
+[[services]]
+binding = "OSS"
+service = "zecroute-oss"
+environment = "production"
+
+[vars]
+REF_SHARE_PCT = "40"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+# Worker secrets (not included): ADMIN_KEY, IP_SALT, CRON_FANOUT_SECRET

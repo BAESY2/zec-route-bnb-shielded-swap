@@ -1,0 +1,49 @@
+# Hackathon demo Worker. Kept apart from ../wrangler.toml on purpose: a named environment there would
+# inherit the production routes, so one mistyped command could put this demo on zecroute.com.
+name = "zecroute-hackathon"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+# Run wrangler from the repository root: the build path is relative to where the command starts.
+[build]
+command = "node hackathon/build.mjs"
+watch_dir = ["hackathon/ui", "hackathon/lib"]
+
+[assets]
+directory = "public"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.css"]
+fallthrough = false
+
+# Create with: npx wrangler d1 create zecroute-hackathon
+[[d1_databases]]
+binding = "DB"
+database_name = "zecroute-hackathon"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Create with: npx wrangler kv namespace create SHIELD
+[[kv_namespaces]]
+binding = "SHIELD"
+id = "00000000000000000000000000000000"
+
+[vars]
+PRIVATE_ROUTE = "on"
+VAULT_ADDRESS = "0x46e756657cbd5cac1d7bc2d3c0e46e589a055d61"
+BSC_RPC = "https://bsc-testnet-rpc.publicnode.com"
+ZEC_LWD = "https://testnet.lwd.zfnd.org"
+BSC_EXPLORER = "https://testnet.bscscan.com/tx/"
+ZEC_EXPLORER = "https://testnet.zecblock.com/tx/"
+PRIVATE_AMOUNTS = "0.0001,0.0002,0.0005"
+PRIVATE_RATE = "2"
+BNB_CONFIRMATIONS = "3"
+ZEC_CONFIRMATIONS = "2"
+
+# Optional. Finishes swaps even when nobody has the page open. Uses one of the account's cron slots.
+# [triggers]
+# crons = ["*/2 * * * *"]
+
+# Secrets (wrangler secret put NAME --config hackathon/wrangler.toml): MAKER_BSC_KEY, MAKER_ZEC_KEY

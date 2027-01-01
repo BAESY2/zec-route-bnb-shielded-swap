@@ -1,0 +1,94 @@
+{
+  "baseSha256": "8eaf62314ce0e4deb9eec9d3983392595b12713b3ada44a7640dcce49c869341",
+  "liveSha256": "da72180aa737c341d030b98d0472f6d09070c8890f905dd6750fa391a4ef191f",
+  "changes": [
+    {
+      "find": "var S=e=>String(e??\"",
+      "replace": "\nvar __zxEnv=null,__zxCtx=null,__zxTokJob=null;\nfunction __zxLater(p){try{p=Promise.resolve(p).catch(()=>{});if(__zxCtx&&typeof __zxCtx.waitUntil==\"function\")__zxCtx.waitUntil(p)}catch{}}\nfunction __zxLimit(p,ms,fb){return new Promise(res=>{let done=false;const fin=v=>{if(done)return;done=true;res(v)};const tm=setTimeout(()=>fin(fb),ms);Promise.resolve(p).then(v=>{clearTimeout(tm);fin(v)},()=>{clearTimeout(tm);fin(fb)})})}\nasync function __zxCacheMatch(k,ms){try{if(typeof caches>\"u\")return null;return await __zxLimit(caches.default.match(k),ms||1500,null)}catch{return null}}\nfunction __zxCachePut(k,v){try{if(typeof caches>\"u\")return;__zxLater(caches.default.put(k,v))}catch{}}\nfunction __zxTokensJob(base,key,filterFn){if(__zxTokJob)return __zxTokJob;__zxTokJob=(async()=>{try{let t=await fetch(base+\"/tokens\",{signal:AbortSignal.timeout(6e3)});if(!t.ok)return null;let a=filterFn(await t.json());if(!Array.isArray(a)||!a.length)return null;let body=JSON.stringify(a),now=new Date().toISOString();__zxCachePut(key,new Response(body,{headers:{\"content-type\":\"application/json\",\"cache-control\":\"public, max-age=604800\",\"x-stored-at\":now}}));if(__zxEnv&&__zxEnv.SHIELD)__zxLater(__zxEnv.SHIELD.put(\"tokens:1click-v2\",JSON.stringify({at:Date.now(),tokens:a})));return a}catch{return null}})().finally(()=>{__zxTokJob=null});return __zxTokJob}\nasync function __zxTokens(state,now,base,filterFn){if(state.tokens&&now()-state.tokensAt<12e4)return state.tokens;let key=new Request(\"https://cache.internal/1click-tokens-v2\"),stale=null;let c=await __zxCacheMatch(key,1500);if(c){try{let a=await c.json();if(Array.isArray(a)&&a.length){stale=a;let at=Date.parse(c.headers.get(\"x-stored-at\")||\"\");if(!at||now()-at<18e4){state.tokens=a;state.tokensAt=now();return a}}}catch{}}if(!stale&&state.tokens&&state.tokens.length)stale=state.tokens;if(!stale&&__zxEnv&&__zxEnv.SHIELD){try{let kv=await __zxLimit(__zxEnv.SHIELD.get(\"tokens:1click-v2\",{type:\"json\"}),1500,null);if(kv&&Array.isArray(kv.tokens)&&kv.tokens.length)stale=kv.tokens}catch{}}if(stale){state.tokens=stale;state.tokensAt=now()-6e4;__zxLater(__zxTokensJob(base,key,filterFn));return stale}let fresh=await __zxTokensJob(base,key,filterFn);if(fresh){state.tokens=fresh;state.tokensAt=now();return fresh}if(state.tokens)return state.tokens;throw Object.assign(new Error(\"Price service unavailable, try again shortly\"),{status:502})}\nvar S=e=>String(e??\""
+    },
+    {
+      "find": "arket-v1/\"+n);if(o){let h=await o.match(s).catch(()=>null);if(h){let p=await h.",
+      "replace": "arket-v1/\"+n);if(o){let h=await __zxCacheMatch(s,1500);if(h){let p=await h."
+    },
+    {
+      "find": "n,{t:Date.now(),v:l}),o&&await o.put(s,new Response(JSON.stringify(l),{headers:{\"content-ty",
+      "replace": "n,{t:Date.now(),v:l}),o&&__zxCachePut(s,new Response(JSON.stringify(l),{headers:{\"content-ty"
+    },
+    {
+      "find": "+Math.round(t/1e3)}})).catch(()=>{}),l}var Is=[\"eth:USDT\",\"",
+      "replace": "+Math.round(t/1e3)}})),l}var Is=[\"eth:USDT\",\""
+    },
+    {
+      "find": "async function He(){if(Y.tokens&&M()-Y.tokensAt<12e4)return Y.tokens;let e=caches.default,n=new Request(\"https://cache.internal/1click-tokens-v2\"),r=await e.match(n);if(!r){let t=await fetch(Et+\"/tokens\");if(!t.ok){if(Y.tokens)return Y.tokens;throw Object.assign(new Error(\"Price service unavailable, try again shortly\"),{status:502})}let a=(await t.json()).filter(o=>o.assetId&&o.symbol&&typeof o.decimals==\"number\"&&!o.assetId.startsWith(\"1cs_v1:\")).map(o=>({assetId:o.assetId,sy",
+      "replace": "async function He(){return __zxTokens(Y,M,Et,__zxFilt_zecroute)}var __zxFilt_zecroute=x=>x.filter(o=>o.assetId&&o.symbol&&typeof o.decimals==\"number\"&&!o.assetId.startsWith(\"1cs_v1:\")).map(o=>({assetId:o.assetId,sy"
+    },
+    {
+      "find": "ls,price:o.price}));r=new Response(JSON.stringify(a),{headers:{\"content-type\":\"application/json\",\"cache-control\":\"max-age=180\"}}),await e.put(n,r.clone())}return Y.tokens=await r.json(),Y.tokensAt=M(),Y.tokens}function Ha(e,n){if(",
+      "replace": "ls,price:o.price}));function Ha(e,n){if("
+    },
+    {
+      "find": ":\"application/json\"},body:JSON.stringify(e)})}catch{throw Object",
+      "replace": ":\"application/json\"},body:JSON.stringify(e),signal:AbortSignal.timeout(8e3)})}catch{throw Object"
+    },
+    {
+      "find": "et(\"depositMemo\",o);let l=await fetch(Et+\"/status?\"+c).catch(()=>null),h=l?await l.json().catch(()=>({})):{};if(!l||!l.ok)",
+      "replace": "et(\"depositMemo\",o);let l=await fetch(Et+\"/status?\"+c,{signal:AbortSignal.timeout(8e3)}).catch(()=>null),h=l?await l.json().catch(()=>({})):{};if(!l||!l.ok)"
+    },
+    {
+      "find": "+\"/deposit/submit\",{method:\"POST\",headers:{\"content-type\":\"appl",
+      "replace": "+\"/deposit/submit\",{signal:AbortSignal.timeout(1e4),method:\"POST\",headers:{\"content-type\":\"appl"
+    },
+    {
+      "find": "sync function Fs(e){let n=await caches.default.match(\"https://cache.internal/recent-v1\");if(n)return n.json()",
+      "replace": "sync function Fs(e){let n=await __zxCacheMatch(\"https://cache.internal/recent-v1\",1500);if(n)return n.json()"
+    },
+    {
+      "find": "eted for privacy.\"};return await caches.default.put(\"https://cache.internal/recent-v1\",new Response(JSON.stringify(o),{headers:{\"cache-cont",
+      "replace": "eted for privacy.\"};return (__zxCachePut(\"https://cache.internal/recent-v1\",new Response(JSON.stringify(o),{headers:{\"cache-cont"
+    },
+    {
+      "find": "trol\":\"max-age=60\"}})),o}var js=new Set([\"pv\"",
+      "replace": "trol\":\"max-age=60\"}}))),o}var js=new Set([\"pv\""
+    },
+    {
+      "find": "nc function ti(e,n){let r=await caches.default.match(\"https://cache.internal/transparency-v2\");if(r)return r.json()",
+      "replace": "nc function ti(e,n){let r=await __zxCacheMatch(\"https://cache.internal/transparency-v2\",1500);if(r)return r.json()"
+    },
+    {
+      "find": "te().toISOString()};return await caches.default.put(\"https://cache.internal/transparency-v2\",new Response(JSON.stringify(o),{headers:{\"cache-cont",
+      "replace": "te().toISOString()};return (__zxCachePut(\"https://cache.internal/transparency-v2\",new Response(JSON.stringify(o),{headers:{\"cache-cont"
+    },
+    {
+      "find": "trol\":\"max-age=60\"}})),o}var wt=null;function",
+      "replace": "trol\":\"max-age=60\"}}))),o}var wt=null;function"
+    },
+    {
+      "find": ".now(),u=!1,b=0;try{let F=await fetch(Et+\"/tokens\");u=F.ok,F.ok&&(b=(awa",
+      "replace": ".now(),u=!1,b=0;try{let F=await fetch(Et+\"/tokens\",{signal:AbortSignal.timeout(6e3)});u=F.ok,F.ok&&(b=(awa"
+    },
+    {
+      "find": "o),amount:String(i)}),c=new Request(\"https://cache.\"+n.site+\"/exq/\"+d.toString()),l=await caches.default.match(c);if(l)return await l.",
+      "replace": "o),amount:String(i)}),c=new Request(\"https://cache.\"+n.site+\"/exq/\"+d.toString()),l=await __zxCacheMatch(c,1500);if(l)return await l."
+    },
+    {
+      "find": "ic, max-age=900\"}});return t&&t.waitUntil?t.waitUntil(caches.default.put(c,m.clone())):await caches.default.put(c,m.clone()),y}catch{return null}}v",
+      "replace": "ic, max-age=900\"}});__zxCachePut(c,m.clone());return y}catch{return null}}v"
+    },
+    {
+      "find": "{async fetch(e,n,r){return ee.rumToken=typeof n?.CF_RUM_TOKEN==\"string\"?n.CF_RUM_TOKEN:\"\",zi(e,await Si",
+      "replace": "{async fetch(e,n,r){__zxEnv=n;__zxCtx=r;return ee.rumToken=typeof n?.CF_RUM_TOKEN==\"string\"?n.CF_RUM_TOKEN:\"\",zi(e,await Si"
+    },
+    {
+      "find": "nc scheduled(e,n,r){return ee.rumToken=typeof n?.CF_RUM_TOKEN==\"string\"?n.CF_RUM_TOKEN:\"\",Ei(e,n,r)}};a",
+      "replace": "nc scheduled(e,n,r){__zxEnv=n;__zxCtx=r;return ee.rumToken=typeof n?.CF_RUM_TOKEN==\"string\"?n.CF_RUM_TOKEN:\"\",Ei(e,n,r)}};a"
+    },
+    {
+      "find": "l.t<15e3)return l.v;let h=await to({dry:!0,swapType:o?\"E",
+      "replace": "l.t<15e3)return l.v;let zrEst={dry:!0,swapType:o?\"E"
+    },
+    {
+      "find": "0,appFees:d.appFees}),p=no(n,t,a,h.quote,d,{estimate:!0,referral",
+      "replace": "0,appFees:d.appFees},h;try{h=await to(zrEst)}catch(zrErr){if(a.blockchain!==\"btc\")throw zrErr;h=await to({...zrEst,recipient:\"bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4\",recipientType:\"DESTINATION_CHAIN\"})}let p=no(n,t,a,h.quote,d,{estimate:!0,referral"
+    }
+  ]
+}

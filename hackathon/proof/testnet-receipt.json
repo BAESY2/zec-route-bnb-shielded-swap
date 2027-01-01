@@ -1,0 +1,24 @@
+{
+  "type": "zec-route-private-receipt",
+  "version": 1,
+  "network": "testnet",
+  "vault": "0x46e756657cbd5cac1d7bc2d3c0e46e589a055d61",
+  "terms": {
+    "amount": "100000000000000",
+    "hashlock": "0x7eeb5bcc9a17e7208de2cf8058a86800d010a3e56ceb2aa517d5582c6d01c32b",
+    "claimCommit": "0x2a895fb6a90aa6e043fb6bd11fdcb8f6e041e61c98e0177df31aee5f872bc172",
+    "refundCommit": "0xcf00963f40773334f751cf8df01d08b985fa7d59d7194c2556b7cb24484315a8",
+    "deliveryCommit": "0xdaf3612f5b485785d8dbe423aa21f15b547cef40cd1ad5cd947a847a93b557d2",
+    "timelock": 1798767613
+  },
+  "claimHash": "24a0e7945998dbd1f2ed7133585c1885c67aa84b",
+  "makerHash": "e3a7b3c526927c9dc0c14dfaabbd3af897d44152",
+  "zecTimelock": 1798760425,
+  "bnbLockTx": "0x31e9bc294fd1b7bf6e3dd4980a67734e051da399493649588aca14025254d01d",
+  "bnbClaimTx": "0x867a1ff88689c0e3780c181553be689e1d3a94cfb6e5058c317c452f060efbcb",
+  "zecLockTx": "09ec923dcd24a20557f251d0966925ef013da44a99aa60511a85b8d862cdb0ba",
+  "zecClaimTx": "58302934ef51c89c5095a11d16e507f4c1cc3ca903d24c34d1f4cb450788b689",
+  "address": "utest1q0hsrmr99tlfqlavpyelp6kun9qtss9scaym6uln0du2t9tmlugxge3ds7pta5pr5duel509nlypsnf6cmltkaqfa2jsks6jhcjlnrxt",
+  "addressSalt": "0x7cb4670f176d63ad3c684454d0d53b6ff76848cdea83662d0548dafd4d565229",
+  "disclosureKey": "<redacted>"
+}
